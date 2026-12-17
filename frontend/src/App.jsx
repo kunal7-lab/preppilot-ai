@@ -1,34 +1,30 @@
+import { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import axios from 'axios';
 import Home from './pages/home';
 import Auth from './pages/Auth';
-import { use } from 'react';
-import { useEffect } from 'react';
+import { setUserData } from './redux/userSlice';
 
-export const serverUrl = "http://localhost:6000";
+export const serverUrl = "http://localhost:8000";
 
 function App() {
+  const dispatch = useDispatch();
 
-const dispatch = useDispatch();
-  
-useEffect(() => {
+  useEffect(() => {
     const getUser = async () => {
       try {
         const result = await axios.get(serverUrl + "/api/user/current-user", { withCredentials: true });
-       
         dispatch(setUserData(result.data));
         console.log(result.data);
-
       } catch (error) {
         console.log(error);
         dispatch(setUserData(null));
       }
-    }
+    };
 
-     getUser();
-
-  }, []);
-
-
+    getUser();
+  }, [dispatch]);
 
   return (
     <Routes>
