@@ -1,17 +1,26 @@
-import express from 'express'
-import dotenv from 'dotenv'
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import connectDB from './config/connectDB.js';
-dotenv.config() 
+import authRouter from './routes/auth.route.js';
 
-const app = express() 
+dotenv.config();
 
-const port=process.env.PORT || 6000
+const app = express();
 
-app.get('/', (req, res) => {
-    return res.send('Hello World!')
-})
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+}));
 
+app.use(express.json());
+app.use(cookieParser());
+
+app.use("/api/auth", authRouter);
+
+const port = process.env.PORT || 6000;
 app.listen(port, () => {
-    console.log(`Server is running on port ${port}`)
-    connectDB()
-})   
+    console.log(`Server is running on port ${port}`);
+    connectDB();
+});
