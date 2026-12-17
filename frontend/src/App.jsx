@@ -7,15 +7,20 @@ import { useEffect } from 'react';
 export const serverUrl = "http://localhost:6000";
 
 function App() {
-  useEffect(() => {
+
+const dispatch = useDispatch();
+  
+useEffect(() => {
     const getUser = async () => {
       try {
         const result = await axios.get(serverUrl + "/api/user/current-user", { withCredentials: true });
+       
+        dispatch(setUserData(result.data));
         console.log(result.data);
 
-
-      }catch (error) {
+      } catch (error) {
         console.log(error);
+        dispatch(setUserData(null));
       }
     }
 
