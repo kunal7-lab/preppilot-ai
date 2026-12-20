@@ -1,23 +1,28 @@
-import { verify } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 const isAuth = (req, res, next) => {
   try {
-        let { token } = req.cookies;
-        if (!token) {
-            return res.status(401).json({ message: "Unauthorized: No token provided" });
-        }
-     
-      const verifytoken = jwt.verify(token, process.env.JWT_SECRET);
+    const { token } = req.cookies;
+    if (!token) {
+      return res.status(401).json({ message: "Unauthorized: No token provided" });
+    }
 
-        if (!verifytoken) {
-            return res.status(401).json({ message: "Unauthorized: No token provided" });
-        }
-     req.userId = verifytoken.userID;
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({ message: "Server configuration error: JWT_SECRET missing" });
+    }
 
-     next();
+    const verifytoken = jwt.verify(token, process.env.JWT_SECRET);
+    if (!verifytoken?.userID) {
+      return res.status(401).json({ message: "Unauthorized: Invalid token" });
+    }
 
+    req.userId = verifytoken.userID;
+    next();
   } catch (error) {
-    return res.status(500).json({ message: 'isAuth error: ${error}' });
+    if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError") {
+      return res.status(401).json({ message: "Unauthorized: Invalid or expired token" });
+    }
+    return res.status(500).json({ message: `isAuth error: ${error.message}` });
   }
 };
 

@@ -5,22 +5,33 @@ import { FcGoogle } from "react-icons/fc";
 import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../util/firebase";
 import axios from "axios";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { setUserData } from "../redux/userSlice";
+import { serverUrl } from "../App";
+
 function Auth() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-    const handleGoogleAuth = async () => {
-        try {
-            const response = await signInWithPopup(auth, provider); 
-            let user = response.user;
-            let name = user.displayName;
-            let email = user.email;
-            const result = await axios.post("http://localhost:8000/api/auth/google", { name, email }, { withCredentials: true });
-            console.log("Google auth response:", result.data);
-        }
-
-        catch (error) {
-            console.error("Google auth error:", error);
-        } 
-      }
+  const handleGoogleAuth = async () => {
+    try {
+      const response = await signInWithPopup(auth, provider);
+      const user = response.user;
+      const name = user.displayName;
+      const email = user.email;
+      const result = await axios.post(
+        `${serverUrl}/api/auth/google`,
+        { name, email },
+        { withCredentials: true }
+      );
+      dispatch(setUserData(result.data.user));
+      console.log("Google auth response:", result.data);
+      navigate("/");
+    } catch (error) {
+      console.error("Google auth error:", error);
+    }
+  };
 
     
 
