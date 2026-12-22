@@ -57,8 +57,7 @@ function Navbar() {
                 <button
                   onClick={() => navigate("/pricing")}
                   className="w-full bg-black text-white py-2 rounded-lg text-sm cursor-pointer"
-                >
-                  Buy Credits
+                >Buy More Credits
                 </button>
               </div>
             )}
@@ -80,7 +79,7 @@ function Navbar() {
                     <button
                       onClick={handleLogout}
                       className="w-full bg-black text-white py-2 rounded-lg text-sm cursor-pointer"
-                    >
+                    > <HioutlineLogout size={16} className="inline-block mr-2" />
                       Logout
                     </button>
                   </>
