@@ -1,28 +1,35 @@
-import { useState } from "react";
-import { motion } from "motion/react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { BsCoin, BsRobot } from "react-icons/bs";
-import { FaUserAstronaut } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { serverUrl } from "../App";
+import { motion } from "motion/react";
+import { BsRobot, BsCoin } from "react-icons/bs";
+import { FaUserAstronaut } from "react-icons/fa";
+import { HiOutlineLogout } from "react-icons/hi";
 import { setUserData } from "../redux/userSlice";
+import { serverUrl } from "../App";
+import AuthModel from "./AuthModel";
 
 function Navbar() {
   const { userData } = useSelector((state) => state.user);
-  const [showCreditsPopup, setShowCreditsPopup] = useState(false);
-  const [showUserPopup, setShowUserPopup] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  const [showCreditPopup, setShowCreditPopup] = useState(false);
+  const [showUserPopup, setShowUserPopup] = useState(false);
+  const [showAuth, setShowAuth] = useState(false);
+
   const handleLogout = async () => {
     try {
-      await axios.get(`${serverUrl}/api/auth/logout`, { withCredentials: true });
+      await axios.get(`${serverUrl}/api/auth/logout`, {
+        withCredentials: true,
+      });
       dispatch(setUserData(null));
+      setShowCreditPopup(false);
       setShowUserPopup(false);
-      navigate("/auth");
+      navigate("/");
     } catch (error) {
-      console.error("Logout error:", error);
+      console.log(error);
     }
   };
 
@@ -32,32 +39,47 @@ function Navbar() {
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="w-full max-w-6xl bg-white rounded-3xl shadow-sm border border-gray-200 px-8 py-4 flex justify-between items-center relative"
+        className="w-full max-w-6xl bg-white rounded-[24px] shadow-sm border border-gray-200 px-8 py-4 flex items-center justify-between"
       >
-        <Link to="/" className="flex items-center gap-3 cursor-pointer">
+        <div
+          onClick={() => navigate("/")}
+          className="flex items-center gap-3 cursor-pointer"
+        >
           <div className="bg-black text-white p-2 rounded-lg">
             <BsRobot size={18} />
           </div>
-          <h1 className="font-semibold text-lg text-black">preppilot-AI</h1>
-        </Link>
+          <h1 className="font-semibold hidden md:block text-lg">
+            InterviewIQ.ai
+          </h1>
+        </div>
 
         <div className="flex items-center gap-6 relative">
           <div className="relative">
             <button
-              onClick={() => setShowCreditsPopup(!showCreditsPopup)}
-              className="flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full text-md hover:bg-gray-200 transition cursor-pointer"
+              onClick={() => {
+                if (!userData) {
+                  setShowAuth(true);
+                  return;
+                }
+                setShowCreditPopup((prev) => !prev);
+                setShowUserPopup(false);
+              }}
+              className="flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full font-medium hover:bg-gray-200 transition"
             >
               <BsCoin size={20} />
-              {userData?.credits ?? 0}
+              <span>{userData ? userData.credits ?? 0 : 0}</span>
             </button>
 
-            {showCreditsPopup && (
-              <div className="absolute right-12.5 mt-3 w-64 bg-white border border-gray-200 rounded-xl p-5 z-50">
-                <p className="text-gray-700 text-sm mb-4">Need more Credits to continue interviews?</p>
+            {showCreditPopup && (
+              <div className="absolute -right-[50px] mt-3 w-64 bg-white shadow-xl border border-gray-200 rounded-xl p-5 z-50">
+                <p className="text-sm text-gray-600 mb-4">
+                  Need more credits to continue interviews?
+                </p>
                 <button
                   onClick={() => navigate("/pricing")}
-                  className="w-full bg-black text-white py-2 rounded-lg text-sm cursor-pointer"
-                >Buy More Credits
+                  className="w-full bg-black text-white px-2 py-2 rounded-lg text-sm"
+                >
+                  Buy more credits
                 </button>
               </div>
             )}
@@ -65,40 +87,48 @@ function Navbar() {
 
           <div className="relative">
             <button
-              onClick={() => setShowUserPopup(!showUserPopup)}
-              className="w-9 h-9 bg-black text-white rounded-full flex items-center justify-center font-semibold cursor-pointer"
+              onClick={() => {
+                if (!userData) {
+                  setShowAuth(true);
+                  return;
+                }
+                setShowUserPopup((prev) => !prev);
+                setShowCreditPopup(false);
+              }}
+              className="w-9 h-9 bg-black text-white rounded-full flex items-center justify-center font-semibold"
             >
-              {userData?.name ? userData.name.charAt(0).toUpperCase() : <FaUserAstronaut size={18} />}
+              {userData?.name ? (
+                userData.name.slice(0, 1).toUpperCase()
+              ) : (
+                <FaUserAstronaut size={16} />
+              )}
             </button>
 
             {showUserPopup && (
-              <div className="absolute right-0 mt-3 w-48 bg-white border border-gray-200 rounded-xl p-4 z-50 shadow-sm">
-                {userData ? (
-                  <>
-                    <p className="text-gray-800 font-medium text-sm truncate mb-3">{userData.name}</p>
-                    <button
-                      onClick={handleLogout}
-                      className="w-full bg-black text-white py-2 rounded-lg text-sm cursor-pointer"
-                    > <HioutlineLogout size={16} className="inline-block mr-2" />
-                      Logout
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    onClick={() => {
-                      setShowUserPopup(false);
-                      navigate("/auth");
-                    }}
-                    className="w-full bg-black text-white py-2 rounded-lg text-sm cursor-pointer"
-                  >
-                    Sign In
-                  </button>
-                )}
+              <div className="absolute right-0 mt-3 w-48 bg-white shadow-xl border border-gray-200 rounded-xl p-4 z-50">
+                <p className="text-base text-blue-500 font-medium mt-1">
+                  {userData?.name}
+                </p>
+                <button
+                  onClick={() => navigate("/history")}
+                  className="w-full text-left text-sm py-2 hover:text-black text-gray-600"
+                >
+                  Interview History
+                </button>
+                <button
+                  onClick={handleLogout}
+                  className="w-full text-left text-sm py-2 flex items-center gap-2 text-red-500"
+                >
+                  <HiOutlineLogout size={16} />
+                  Logout
+                </button>
               </div>
             )}
           </div>
         </div>
       </motion.div>
+
+      {showAuth && <AuthModel onClose={() => setShowAuth(false)} />}
     </div>
   );
 }
