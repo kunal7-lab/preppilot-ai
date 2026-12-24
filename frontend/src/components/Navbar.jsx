@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -8,7 +8,7 @@ import { FaUserAstronaut } from "react-icons/fa";
 import { HiOutlineLogout } from "react-icons/hi";
 import { setUserData } from "../redux/userSlice";
 import { serverUrl } from "../App";
-import AuthModel from "./AuthModel";
+import AuthModel from "../pages/Auth";
 
 function Navbar() {
   const { userData } = useSelector((state) => state.user);
