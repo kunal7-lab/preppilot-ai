@@ -23,6 +23,7 @@ import pdfImg from "../assets/images/pdf.png";
 import resumeImg from "../assets/images/resume.png";
 import techImg from "../assets/images/tech.png";
 import aiAnsImg from "../assets/images/ai-ans.png";
+import Footer from '../components/Footer';
 
 
 
@@ -238,22 +239,22 @@ function Home() {
           [
             {
               image:HRImg,
-              tittle:"HR Interview Mode",
+              title:"HR Interview Mode",
               desc:"Behavioral and communication based evaluation."
             },
             {
               image: techImg,
-              tittle:"Technical Mode",
-              desc:"Deep technical questioning based on seleted role."
+              title:"Technical Mode",
+              desc:"Deep technical questioning based on selected role."
             },
             {
               image:confidenceImg,
-              tittle:"Confidence Detection",
+              title:"Confidence Detection",
               desc:"Basic tone and voice analysis insights."
             },
             {
               image:creditImg,
-              tittle:"Credits System",
+              title:"Credits System",
               desc:"Unlock premium interview sessions."
             }
           ].map((mode,index)=>(
@@ -268,19 +269,19 @@ function Home() {
               <div className='flex items-center justify-between gap-6'>
                 <div className='w-1/2'>
                 <h3 className='font-semibold text-xl mb-3'>
-                  {BsModem.tittle}
+                  {mode.title}
                   </h3>
 
                   <p className='text-gray-500 text-sm leading-relaxed'>
-                  {BsModem.desc}
+                  {mode.desc}
                   </p>
                 </div>
 
                 {/*RIGHT IMAGE */}
                 <div className='w-1/2 flex justify-end'>
                 <img
-                src={mode.img}
-                alt={mode.tittle}
+                src={mode.image}
+                alt={mode.title}
                 className='w-28 h-28 object-contain'/>
                 </div>
               </div>
@@ -296,6 +297,10 @@ function Home() {
         </div>
 
        {showAuth && <AuthModel onclose={() => setShowAuth(false)} />}
+
+        <Footer/>   {/*adding footer*/}
+
+
     </div>
   )
 }
