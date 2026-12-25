@@ -39,7 +39,7 @@ function Navbar() {
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="w-full max-w-6xl bg-white rounded-[24px] shadow-sm border border-gray-200 px-8 py-4 flex items-center justify-between"
+        className="w-full max-w-6xl bg-white-rounded-[24px] shadow-sm border border-gray-200 px-8 py-4 flex items-center justify-between"
       >
         <div
           onClick={() => navigate("/")}
@@ -49,7 +49,7 @@ function Navbar() {
             <BsRobot size={18} />
           </div>
           <h1 className="font-semibold hidden md:block text-lg">
-            InterviewIQ.ai
+            preppilot-AI
           </h1>
         </div>
 
@@ -71,7 +71,7 @@ function Navbar() {
             </button>
 
             {showCreditPopup && (
-              <div className="absolute -right-[50px] mt-3 w-64 bg-white shadow-xl border border-gray-200 rounded-xl p-5 z-50">
+              <div className="absolute-right-[50px] mt-3 w-64 bg-white shadow-xl border border-gray-200 rounded-xl p-5 z-50">
                 <p className="text-sm text-gray-600 mb-4">
                   Need more credits to continue interviews?
                 </p>

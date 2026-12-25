@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { setUserData } from "../redux/userSlice";
 import { serverUrl } from "../App";
 
-function Auth({ onClose }) {
+function Auth({ isModel = false , onClose }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
